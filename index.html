@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Bell · Campus Batch Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="bell-badge">🔔</span>
+        <div>
+          <h1>Swiggy Bell</h1>
+          <p class="subtitle">BIT Campus · Section 7A (Mechanical)</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span class="pill" id="walletPill">Bell Credit: ₹0</span>
+        <span class="pill pill-dark" id="clockPill">10:30 AM</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="bell">Bell Menu</button>
+      <button class="tab" data-tab="timetable">Section Sync</button>
+      <button class="tab" data-tab="pickup">Pickup & Shelf</button>
+      <button class="tab" data-tab="table">Bell Table</button>
+    </nav>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <section class="content-col">
+        <!-- TAB 1: BELL MENU -->
+        <div class="panel active" id="tab-bell">
+          <div class="hero-card">
+            <div>
+              <p class="eyebrow">NEXT FIXED BREAK</p>
+              <h2 id="activeBreakTitle">12:45 PM – 1:15 PM · Lunch Break</h2>
+              <p class="muted" id="cutoffNote">Order cut-off: 11:15 AM (90 min before bell)</p>
+            </div>
+            <div class="batch-box">
+              <div class="batch-header">
+                <strong>Batch Meter</strong>
+                <span id="batchCountText">9 of 12 to unlock</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="batchProgress" style="width: 75%;"></div>
+              </div>
+              <div class="batch-actions">
+                <button class="btn btn-outline btn-sm" id="inviteBtn">+ Simulate Classmate Join</button>
+                <span class="status-tag" id="batchStatusTag">Waiting for 3 more</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Batch-Ready Menu</h3>
+            <div class="filters">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="veg">Veg</button>
+              <button class="chip" data-filter="under130">Under ₹130</button>
+            </div>
+          </div>
+
+          <div class="menu-grid" id="menuGrid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- TAB 2: SECTION SYNC -->
+        <div class="panel" id="tab-timetable">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Section Sync (AI Timetable)</h3>
+                <p class="muted">Uploaded once by class rep · Whole section shares break windows</p>
+              </div>
+              <label class="btn btn-outline btn-sm upload-btn">
+                Upload Timetable
+                <input type="file" id="timetableUpload" accept="image/*,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="schedule-list" id="scheduleList">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="card shift-card">
+            <h3>Live Timetable Shift</h3>
+            <p class="muted">Class running late or cancelled? Move your active Bell order to another drop before cooking starts (11:15 AM).</p>
+            <div class="shift-controls">
+              <select id="shiftSelect" class="select-input">
+                <option value="12:45 PM – 1:15 PM">12:45 PM – 1:15 PM (Lunch Drop)</option>
+                <option value="3:30 PM – 3:50 PM">3:30 PM – 3:50 PM (Evening Break)</option>
+              </select>
+              <button class="btn btn-primary" id="shiftDropBtn">Move Order Drop</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PICKUP & SHELF -->
+        <div class="panel" id="tab-pickup">
+          <div class="card pickup-hero">
+            <div class="pickup-status">
+              <span class="status-badge" id="orderStageBadge">No Active Order</span>
+              <h3 id="pickupTitle">Lock a meal from Bell Menu</h3>
+              <p class="muted" id="pickupDesc">Once confirmed at 11:15 AM, your bag is batched into one rider trip to Campus Gate Shelf.</p>
+            </div>
+
+            <div class="shelf-grid" id="shelfDetails" hidden>
+              <div class="shelf-stat">
+                <span class="label">Pickup Shelf</span>
+                <strong id="shelfLoc">Shelf B</strong>
+              </div>
+              <div class="shelf-stat">
+                <span class="label">Slot</span>
+                <strong id="shelfSlot">Slot 14</strong>
+              </div>
+              <div class="shelf-stat">
+                <span class="label">Pickup Code</span>
+                <strong id="pickupCode">4829</strong>
+              </div>
+              <div class="shelf-stat">
+                <span class="label">ETA at Bell</span>
+                <strong id="etaText">12:40 PM</strong>
+              </div>
+            </div>
+
+            <div class="timeline-bar">
+              <button class="btn btn-primary btn-sm" id="advanceStageBtn">Advance Journey Step →</button>
+              <button class="btn btn-danger btn-sm" id="simulateLateBtn">Simulate Missed Window (Bell Promise)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Order Journey (10:30 → 12:46)</h3>
+            <ul class="journey-list" id="journeyList">
+              <!-- Populated by app.js -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 4: BELL TABLE -->
+        <div class="panel" id="tab-table">
+          <div class="card">
+            <h3>Bell Table · Long Free Block</h3>
+            <p class="muted">Have a 90+ min gap? Nearby Dineout tables that fit your return to class.</p>
+            <div class="dineout-grid" id="dineoutGrid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Cart + Swiggy MCP Log -->
+      <aside class="side-col">
+        <div class="card cart-card">
+          <h3>Your Bell Cart</h3>
+          <div id="cartItems" class="cart-empty">
+            No meal selected yet. Pick a dish from the Bell Menu.
+          </div>
+          <div class="cart-summary" id="cartSummary" hidden>
+            <div class="row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+            <div class="row"><span>Batched Delivery</span><span>₹5</span></div>
+            <div class="row total"><span>Total (charged at 11:15)</span><span id="cartTotal">₹0</span></div>
+            <button class="btn btn-primary full-width" id="lockOrderBtn">Hold Cart (No Charge Yet)</button>
+          </div>
+        </div>
+
+        <div class="card mcp-card">
+          <div class="mcp-head">
+            <h3>Swiggy MCP Log</h3>
+            <span class="mcp-tag">Live Sim</span>
+          </div>
+          <div class="mcp-legend">
+            <span class="dot real"></span> Existing Swiggy
+            <span class="dot bell"></span> Proposed Bell
+          </div>
+          <ul class="mcp-log" id="mcpLog">
+            <li class="real">[10:30] Food.Address → BIT Main Gate Shelf B</li>
+            <li class="bell">[10:30] Bell.SectionSync → Parsed 7A breaks</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
